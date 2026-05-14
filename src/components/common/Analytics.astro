@@ -1,9 +1,13 @@
 ---
 import { ANALYTICS } from 'astrowind:config';
+import { inject } from '@vercel/analytics';
 
 const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
 const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
 const scriptType = partytown ? 'text/partytown' : undefined;
+
+// Initialize Vercel Web Analytics
+inject();
 ---
 
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
